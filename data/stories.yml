@@ -1,17 +1,24 @@
 version: "3.1"
 
 stories:
-- story: Handle successful login and start diagnosis
-  steps:
-  - intent: login
-  - action: action_process_login
-  - slot_was_set:
-      - rol: "Médico"
-  - active_loop: diagnosis_form
 
-- story: completed diagnosis form
+- story: Flujo completo sin forms
   steps:
-  - action: diagnosis_form
-  - active_loop: null
-  - action: action_submit_diagnosis
-  - action: utter_diagnosis_result
+    - intent: saludar
+    - action: utter_saludar
+    - action: utter_ask_login
+    - intent: login
+    - action: action_process_login
+    - action: action_start_diagnosis
+    - intent: responder_no
+    - action: action_process_answer
+    - intent: responder_si  
+    - action: action_process_answer
+    - intent: responder_si
+    - action: action_process_answer
+    - intent: responder_no
+    - action: action_process_answer
+    - intent: responder_si
+    - action: action_process_answer
+    - action: action_submit_diagnosis
+    - action: utter_diagnosis_result

@@ -1,93 +1,46 @@
 version: "3.1"
 
 rules:
-# --- SALUDO E INICIO DE SESIÓN ---
-- rule: Saludar y pedir login
+
+- rule: Saludo inicial
+  steps:
+    - intent: saludar
+    - action: utter_saludar
+    - action: utter_ask_login
+
+- rule: Procesar login exitoso
+  steps:
+    - intent: login
+    - action: action_process_login
+    - action: action_start_diagnosis
+
+- rule: Procesar respuestas durante diagnóstico
   condition:
-  - active_loop: null
+    - slot_was_set:
+        - current_question: true
   steps:
-  - intent: saludar
-  - action: utter_saludar
-  - action: utter_ask_login
+    - or:
+      - intent: responder_si
+      - intent: responder_no
+    - action: action_process_answer
 
-# --- ACTIVAR FORMULARIO DESPUÉS DE LOGIN ---
-- rule: Activar formulario después de login
+- rule: Mostrar resultado del diagnóstico
   condition:
-  - slot_was_set:
-      - rol: "Médico"
+    - slot_was_set:
+        - diagnostico_nombre: true
   steps:
-  - action: diagnosis_form
-  - active_loop: diagnosis_form
+    - action: utter_diagnosis_result
 
-
-# --- PREGUNTAS DEL FORMULARIO ---
-- rule: Ask next question after answer_1
+- rule: Manejar respuesta inválida durante diagnóstico
   condition:
-  - slot_was_set:
-      - answer_1
+    - slot_was_set:
+        - current_question: true
   steps:
-  - action: utter_ask_answer_2
+    - intent: respuesta_invalida
+    - action: utter_invalid_response
 
-- rule: Ask next question after answer_2
-  condition:
-  - slot_was_set:
-      - answer_2
+- rule: Despedida
   steps:
-  - action: utter_ask_answer_3
-
-- rule: Ask next question after answer_3
-  condition:
-  - slot_was_set:
-      - answer_3
-  steps:
-  - action: utter_ask_answer_4
-
-- rule: Ask next question after answer_4
-  condition:
-  - slot_was_set:
-      - answer_4
-  steps:
-  - action: utter_ask_answer_5
-
-# --- ENVÍO DE DIAGNÓSTICO ---
-- rule: Enviar diagnóstico tras completar formulario
-  condition:
-  - active_loop: diagnosis_form
-  - slot_was_set:
-      - answer_1
-      - answer_2
-      - answer_3
-      - answer_4
-      - answer_5
-  steps:
-  - action: diagnosis_form
-  - active_loop: null
-  - action: action_submit_diagnosis
-  - action: utter_diagnosis_result
-
-# --- MANEJO DE ERROR O FALLO EN DIAGNÓSTICO ---
-- rule: Manejar fallo en diagnóstico
-  condition:
-  - slot_was_set:
-      - answer_5
-  - slot_was_set:
-      - diagnostico_nombre: null
-  steps:
-  - action: utter_diagnosis_failed
-  - action: action_end_session
-
-# --- DESPEDIDA Y CIERRE DE SESIÓN ---
-- rule: Despedirse del usuario
-  steps:
-  - intent: despedirse
-  - action: utter_despedirse
-  - action: action_end_session
-
-# --- RESPUESTAS INVÁLIDAS ---
-- rule: Manejar respuestas inválidas en el formulario
-  condition:
-  - active_loop: diagnosis_form
-  steps:
-  - intent: respuesta_invalida
-  - action: utter_invalid_response
-  - action: diagnosis_form
+    - intent: despedirse
+    - action: utter_despedirse
+    - action: action_end_session

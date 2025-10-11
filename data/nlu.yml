@@ -1,80 +1,80 @@
 version: "3.1"
+
 nlu:
 - intent: saludar
   examples: |
     - hola
-    - buenos dias
+    - buenos días
     - buenas tardes
     - buenas noches
-    - que tal
-    - que hay
-    - que pasa
-    - que hubo
-    - que onda
-    - hola che
-    - buenos dias che
-    - buenas tardes che
-    - buenas noches che
-    - que hubo che
-    - que tal che
-    - que hay che
-    - que pasa che
-    - que onda che
-- intent: despedirse
-  examples: |
-    - chau
-    - adios
-    - hasta luego
-    - hasta pronto
-    - hasta la vista
-    - nos vemos
-    - nos estamos viendo
-    - hablamos luego
-    - hablamos pronto
-    - hablamos mas tarde
-    - me voy
-    - me tengo que ir
-    - tengo que irme
-    - me tengo que ir ya
-    - tengo que irme ya
-    - me voy ya
-    - me voy ahora
-    - tengo que irme ahora
-    - me tengo que ir ahora
-    - nos estamos viendo luego
-    - nos estamos viendo pronto
+    - hey
+    - saludos
+    - qué tal
+    - cómo estás
+
 - intent: login
   examples: |
-    - usuario: carlos.rod, contraseña: clave456
-    - iniciar sesion usuario: carlos.rod, contraseña: clave456
-    - login con usuario: carlos.rod, contraseña: clave456
-    - ingresa usuario: carlos.rod, contraseña: clave456
-    - usuario carlos.rod contraseña clave456
-    - iniciar con carlos.rod y clave456
-    - login carlos.rod clave456
-    - usuario: carlos.rod y contraseña: clave456
-    - usuario: carlos.rod, pass: clave456
-    - carlos.rod clave456
+    - usuario: [juan123](username) contraseña: [clave123](password)
+    - user: [maria456](username) pass: [miclave](password)
+    - [admin](username) [admin123](password)
+    - login [carlos_med](username) [heart2024](password)
+    - mis credenciales: [lucia85](username) [luciapass](password)
+    - acceso con usuario [pedro2024](username) y clave [pedroclave](password)
+    - [enfermera_ana](username) [ana1234](password)
+    - [dr_gonzalez](username) [gonzalezmed](password)
+    - username [jperez](username) password [jp789](password)
+
 - intent: responder_si
   examples: |
     - sí
     - si
-    - claro
+    - correcto
     - afirmativo
-    - sí, claro
+    - claro que sí
     - por supuesto
-    - sí, sí
+    - así es
+    - exacto
+    - de acuerdo
+    - sí es correcto
+    - si tengo
+    - sí presento
+    - efectivamente
+
 - intent: responder_no
   examples: |
     - no
-    - nope
-    - para nada
     - negativo
-    - no, no
-    - de ninguna manera
+    - para nada
+    - no tengo
+    - no presento
+    - nunca
+    - ninguno
+    - no es así
+    - incorrecto
+    - no me pasa
+
+- intent: despedirse
+  examples: |
+    - adiós
+    - hasta luego
+    - chao
+    - nos vemos
+    - hasta pronto
+    - bye
+    - hasta la vista
+    - me voy
+    - terminemos
 
 - intent: respuesta_invalida
   examples: |
-    -
-    - (empty)
-    - idk
+    - tal vez
+    - quizás
+    - no sé
+    - no estoy seguro
+    - puede ser
+    - a veces
+    - ocasionalmente
+    - depende
+    - no recuerdo
+    - no entendí
+    - repite por favor

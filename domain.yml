@@ -2,191 +2,121 @@ version: "3.1"
 
 intents:
   - saludar
-  - despedirse
   - login
   - responder_si
   - responder_no
+  - despedirse
   - respuesta_invalida
 
-actions:
-  - action_process_login
-  - action_submit_diagnosis
-  - action_end_session
-  - validate_diagnosis_form
-
 slots:
+  rol:
+    type: text
+    influence_conversation: true
+    mappings: []
+
   username:
     type: text
     influence_conversation: false
-    mappings:
-    - type: from_entity
-      entity: username
-      intent: login
+    mappings: 
+      - type: from_entity
+        entity: username
+  
+  password:
+    type: text
+    influence_conversation: false
+    mappings: 
+      - type: from_entity
+        entity: password
+
   identificacion:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
+    mappings: []
+
   nombre:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
+    mappings: []
+
   apellido:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
-  rol:
+    mappings: []
+
+  current_question:
     type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
-  respuestas:
+    influence_conversation: true
+    mappings: []
+
+  answers:
     type: list
-    influence_conversation: false
-    mappings:
-    - type: custom
-  question_count:
-    type: float
-    influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
+    influence_conversation: true
+    mappings: []
+
   diagnostico_nombre:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
+    mappings: []
+
   diagnostico_descripcion:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
+    mappings: []
+
   diagnostico_recomendaciones:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
+    mappings: []
+
   diagnostico_nivel_gravedad:
     type: text
     influence_conversation: false
-    mappings:
-    - type: custom
-  requested_slot:
-    type: text
-    influence_conversation: false
     mappings: []
-  answer_1:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-  answer_2:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-  answer_3:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-  answer_4:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-  answer_5:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
+
+entities:
+  - username
+  - password
 
 responses:
   utter_saludar:
-  - text: "Hola! Por favor, inicia sesión con tu usuario y contraseña."
-  utter_despedirse:
-  - text: "¡Hasta luego! Que tengas un buen día."
+    - text: "¡Hola! Por favor, inicia sesión para continuar."
+
   utter_ask_login:
-  - text: "Por favor, proporciona tu usuario y contraseña en el formato: usuario: <tu_usuario>, contraseña: <tu_contraseña>."
+    - text: "Escribe tu usuario y contraseña."
+
+  utter_welcome_and_start:
+    - text: "¡Perfecto! Vamos a realizar el diagnóstico. Responde con 'sí' o 'no' a las siguientes preguntas."
+
   utter_login_failed:
-  - text: "Usuario o contraseña incorrectos. Por favor, intenta de nuevo."
-  utter_ask_answer_1:
-  - text: "¿Siente dolor en el pecho, presión o ardor?"
-  utter_ask_answer_2:
-  - text: "¿Experimenta falta de aire o dificultad para respirar?"
-  utter_ask_answer_3:
-  - text: "¿Tiene hinchazón en los pies, tobillos o piernas?"
-  utter_ask_answer_4:
-  - text: "¿Ha notado palpitaciones o latidos irregulares?"
-  utter_ask_answer_5:
-  - text: "¿Ha sentido mareos o desmayos con frecuencia?"
-  utter_diagnosis_result:
-  - text: "Diagnóstico: {diagnostico_nombre}\nDescripción: {diagnostico_descripcion}\nRecomendaciones: {diagnostico_recomendaciones}\nNivel de gravedad: {diagnostico_nivel_gravedad}"
-  utter_diagnosis_failed:
-  - text: "No se pudo obtener un diagnóstico. Por favor, intenta de nuevo más tarde."
+    - text: "Credenciales inválidas. Intenta nuevamente."
+
+  utter_ask_question_1:
+    - text: "1. ¿Siente dolor en el pecho, presión o ardor?"
+
+  utter_ask_question_2:
+    - text: "2. ¿Tiene dificultad para respirar o sensación de ahogo?"
+
+  utter_ask_question_3:
+    - text: "3. ¿Ha notado palpitaciones o latidos irregulares?"
+
+  utter_ask_question_4:
+    - text: "4. ¿Presenta mareos, desmayos o fatiga extrema?"
+
+  utter_ask_question_5:
+    - text: "5. ¿Tiene antecedentes familiares de enfermedades cardíacas?"
+
   utter_invalid_response:
-  - text: "Respuesta inválida. Por favor, responde con 'sí' o 'no'."
+    - text: "Por favor responde solo 'sí' o 'no'."
 
-forms:
-  diagnosis_form:
-    required_slots:
-      - answer_1
-      - answer_2
-      - answer_3
-      - answer_4
-      - answer_5
+  utter_diagnosis_result:
+    - text: "Diagnóstico: {diagnostico_nombre}\nDescripción: {diagnostico_descripcion}\nRecomendaciones: {diagnostico_recomendaciones}\nNivel de gravedad: {diagnostico_nivel_gravedad}"
 
-session_config:
-  session_expiration_time: 60
-  carry_over_slots_to_new_session: true
+  utter_despedirse:
+    - text: "Hasta luego."
+
+actions:
+  - action_process_login
+  - action_start_diagnosis
+  - action_process_answer
+  - action_submit_diagnosis
+  - action_end_session

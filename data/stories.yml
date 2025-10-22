@@ -1,77 +1,204 @@
 version: "3.1"
+
 stories:
+  - story: saludo inicial
+    steps:
+      - intent: saludo
+      - action: utter_saludo
 
-- story: Flujo completo de inicio y diagnostico exitoso
-  steps:
-  - user: |
-      hola
-    intent: saludar
-  - action: utter_saludar 
-  - action: utter_ask_login 
-  - user: |
-      usuario: carlos.rod contraseña: clave456
-    intent: login
-  # Todo el flujo hasta 'active_loop: diagnosis_form' es cubierto por la nueva regla.
-  # Solo necesitamos mostrar los eventos clave de la conversación que siguen.
-  - action: action_process_login
-  - slot_was_set:
-      - rol: "Médico"
-  - action: utter_login_success
-  - action: diagnosis_form
-  - active_loop: diagnosis_form
-  
-  # Llenando el formulario (como ejemplo de predicción del modelo)
-  - user: |
-      si
-    intent: responder_si
-  - slot_was_set:
-      - answer_1: True
-  - action: diagnosis_form 
-  - user: |
-      no
-    intent: responder_no
-  - slot_was_set:
-      - answer_2: False
-  - action: diagnosis_form 
-  - user: |
-      si
-    intent: responder_si
-  - slot_was_set:
-      - answer_3: True
-  - action: diagnosis_form 
-  - user: |
-      no
-    intent: responder_no
-  - slot_was_set:
-      - answer_4: False
-  - action: diagnosis_form 
-  - user: |
-      si
-    intent: responder_si
-  - slot_was_set:
-      - answer_5: True
-  
-  # Finalización (cubierta por la Regla 4/Envío de Diagnóstico)
-  - active_loop: null
-  - action: action_submit_diagnosis
-  - action: utter_diagnosis_result
-  - user: |
-      Adios
-    intent: despedirse
-  - action: utter_despedirse
-  - action: action_end_session
+  - story: despedida simple
+    steps:
+      - intent: despedida
+      - action: utter_despedida
 
-- story: Manejo de respuesta inválida en formulario
-  steps:
-  - action: diagnosis_form
-  - active_loop: diagnosis_form
-  - slot_was_set:
-      - requested_slot: answer_1
-  - user: |
-      tal vez
-    intent: respuesta_invalida
-  - action: utter_invalid_response # Cubierto por Regla 6
-  - action: diagnosis_form
-  - user: |
-      si
-    intent: responder_si
+  - story: usuario agradece
+    steps:
+      - intent: agradecimiento
+      - action: utter_agradecimiento
+
+  - story: usuario pregunta si es bot
+    steps:
+      - intent: eres_bot
+      - action: utter_eres_bot
+
+  # Flujos por síntomas
+  # - story: flujo dolor pecho
+  #   steps:
+  #     - intent: dolor_pecho
+  #     - action: utter_dolor_pecho
+
+  # - story: flujo palpitaciones
+  #   steps:
+  #     - intent: palpitaciones
+  #     - action: utter_palpitaciones
+
+  # - story: flujo mareo
+  #   steps:
+  #     - intent: mareo
+  #     - action: utter_mareo
+
+  # - story: flujo falta aire
+  #   steps:
+  #     - intent: falta_aire
+  #     - action: utter_falta_aire
+
+  # - story: flujo fatiga
+  #   steps:
+  #     - intent: fatiga
+  #     - action: utter_fatiga
+
+  # - story: flujo dolor brazo izquierdo
+  #   steps:
+  #     - intent: dolor_brazo_izquierdo
+  #     - action: utter_dolor_brazo_izquierdo
+
+  # - story: flujo dolor cuello
+  #   steps:
+  #     - intent: dolor_cuello
+  #     - action: utter_dolor_cuello
+
+  # - story: flujo dolor cabeza
+  #   steps:
+  #     - intent: dolor_cabeza
+  #     - action: utter_dolor_cabeza
+
+  # - story: flujo pies hinchados
+  #   steps:
+  #     - intent: pies_hinchados
+  #     - action: utter_pies_hinchados
+
+  # - story: flujo labios morados
+  #   steps:
+  #     - intent: labios_morados
+  #     - action: utter_labios_morados
+
+  # - story: flujo desmayo
+  #   steps:
+  #     - intent: desmayo
+  #     - action: utter_desmayo
+
+  # - story: flujo ansiedad cardiaca
+  #   steps:
+  #     - intent: ansiedad_cardiaca
+  #     - action: utter_ansiedad_cardiaca
+
+  # - story: flujo presion alta
+  #   steps:
+  #     - intent: presion_alta
+  #     - action: utter_presion_alta
+
+  # - story: flujo presion baja
+  #   steps:
+  #     - intent: presion_baja
+  #     - action: utter_presion_baja
+
+  # - story: flujo dolor esfuerzo
+  #   steps:
+  #     - intent: dolor_esfuerzo
+  #     - action: utter_dolor_esfuerzo
+
+  # - story: flujo hormigueo
+  #   steps:
+  #     - intent: hormigueo
+  #     - action: utter_hormigueo
+
+  # - story: flujo nauseas
+  #   steps:
+  #     - intent: nauseas
+  #     - action: utter_nauseas
+
+  # - story: flujo recomendaciones
+  #   steps:
+  #     - intent: recomendacion_general
+  #     - action: utter_recomendacion_general
+
+  - story: usuario pide consejos
+    steps:
+      - intent: consejos
+      - action: utter_consejos
+
+  - story: usuario termina conversación
+    steps:
+      - intent: negacion
+      - action: utter_despedida
+
+  - story: despedida directa
+    steps:
+      - intent: despedida
+      - action: utter_despedida
+
+  - story: flujo de ayuda
+    steps:
+      - intent: ayuda
+      - action: utter_ayuda
+
+  - story: flujo de consulta cita
+    steps:
+      - intent: consultar_cita
+      - action: utter_pedir_identificacion
+      - intent: dar_identificacion
+      - action: action_consultar_cita
+
+  - story: flujo de consulta doctor
+    steps:
+      - intent: consultar_doctor
+      - action: action_consultar_doctor
+
+  - story: flujo de resultados
+    steps:
+      - intent: consultar_resultados
+      - action: action_consultar_resultados
+
+  # - story: usuario reporta dolor en el pecho paso a paso
+  #   steps:
+  #     - intent: estado_animo
+  #     - action: utter_estado_animo
+  #     - intent: informar_sintoma
+  #     - action: utter_dolor_pecho
+
+  - story: usuario responde sobre intensidad del dolor
+    steps:
+      - intent: describir_dolor
+      - action: utter_recomendacion_medica
+
+  # - story: usuario acepta consejos o cita
+  #   steps:
+  #     - intent: aceptar_consejos
+  #     - action: utter_prevencion
+
+  # - story: usuario pregunta por la fecha de su cita
+  #   steps:
+  #     - intent: preguntar_fecha_cita
+  #     - action: action_obtener_citas_api
+
+  # - story: usuario pregunta por el médico asignado
+  #   steps:
+  #     - intent: preguntar_medico_asignado
+  #     - action: action_obtener_medico_api
+
+  # - story: flujo principal de síntomas
+  #   steps:
+  #     - intent: saludo
+  #     - action: utter_saludo
+  #     - intent: informar_sintoma
+  #     - action: action_recomendar_segun_sintomas
+  #     - action: utter_preguntar_otro_sintoma
+  #     - or:
+  #         - intent: agregar_otro_sintoma
+  #         - intent: informar_sintoma
+  #     - action: action_recomendar_segun_sintomas
+  #     - action: utter_preguntar_otro_sintoma
+
+  # - story: primer sintoma
+  #   steps:
+  #     - intent: informar_sintoma
+  #     - action: action_recomendar_segun_sintomas
+  #     - action: utter_preguntar_otro_sintoma
+
+  # - story: agregar otro sintoma
+  #   steps:
+  #     - or:
+  #         - intent: agregar_otro_sintoma
+  #         - intent: informar_sintoma
+  #     - action: action_recomendar_segun_sintomas
+  #     - action: utter_preguntar_otro_sintoma

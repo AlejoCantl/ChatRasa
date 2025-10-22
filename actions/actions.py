@@ -1,174 +1,143 @@
-from typing import Any, Text, Dict, List
-from rasa_sdk import Action, Tracker, FormValidationAction
+from rasa_sdk import Action, Tracker
 from rasa_sdk.executor import CollectingDispatcher
-from rasa_sdk.events import SlotSet, FollowupAction, AllSlotsReset, ActiveLoop
-import requests
-import re
+from rasa_sdk.events import SlotSet
+import psycopg2
+from dotenv import load_dotenv
+import os
 
-BASE_URL = "https://apisistemaexperto.vercel.app"
+# cargar variables de entorno .env
+load_dotenv()
+# otener la cadena de conexion
+connection_string = os.getenv("NEON_CONNECTION_STRING")
 
-# Acción para procesar el login del usuario
+def get_connection():
+    return psycopg2.connect(connection_string)
 
-class ActionProcessLogin(Action):
-    def name(self) -> Text:
-        return "action_process_login"
 
-    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        # Extraer credenciales desde los slots
-        username = tracker.get_slot("username")
-        password = tracker.get_slot("password")
-        
-        print(f"🔍 Intentando login con usuario: '{username}' y contraseña: '{password}'")
+# Usuario
+# class ActionValidarUsuarioAPI(Action):
+#     def name(self) -> Text:
+#         return "action_validar_usuario_api"
 
-        if not username or not password:
-            print("❌ Faltan credenciales en los slots.")
-            dispatcher.utter_message(text="No entendí tu usuario o contraseña. Por favor, dímelos de nuevo.")
-            return [SlotSet("username", None), SlotSet("password", None)]
+#     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]):
+#         nombre_usuario = tracker.get_slot("nombre_usuario")
+#         dispatcher.utter_message(text=f"Verificando usuario '{nombre_usuario}' en el sistema... (simulación API)")
+#         return []
 
+
+# Citas
+class ActionConsultarCita(Action):
+    def name(self):
+        return "action_consultar_cita"
+
+    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: dict):
+        conn = None
+        cursor = None
         try:
-            # Llamada a tu API de login
-            response = requests.post(
-                f"{BASE_URL}/usuario/login",
-                json={"username": username, "password": password}
-            )
-            response.raise_for_status()
-            data = response.json()
-            print(f"✅ Respuesta de la API de login: {data}")
+            identificacion = tracker.get_slot("identificacion")
 
-            if data.get("message") == "Inicio de sesión exitoso":
-                user_data = data.get("data", {})
-                
-                # Preparamos los slots para el formulario y activamos el form
-                return [
-                    SlotSet("identificacion", user_data.get("identificacion")),
-                    SlotSet("nombre", user_data.get("nombre")),
-                    SlotSet("apellido", user_data.get("apellido")),
-                    SlotSet("rol", user_data.get("rol")),
-                    SlotSet("respuestas", []),
-                ]
-            else:
-                dispatcher.utter_message(response="utter_login_failed")
-                return [SlotSet("username", None), SlotSet("password", None)]
-
-        except requests.RequestException as e:
-            print(f"❌ Error en la API: {e}")
-            dispatcher.utter_message(text="Hubo un problema de conexión al intentar iniciar sesión. Inténtalo más tarde.")
-            return [SlotSet("username", None), SlotSet("password", None)]
-        
-# Validación del formulario de diagnóstico
-
-class ValidateDiagnosisForm(FormValidationAction):
-    def name(self) -> Text:
-        return "validate_diagnosis_form"
-
-    async def required_slots(
-        self,
-        slots_mapped_in_domain: List[Text],
-        dispatcher: CollectingDispatcher,
-        tracker: Tracker,
-        domain: Dict[Text, Any],
-    ) -> List[Text]:
-        return ["answer_1", "answer_2", "answer_3", "answer_4", "answer_5"]
-
-    async def validate_answer_1(
-        self,
-        slot_value: Any,
-        dispatcher: CollectingDispatcher,
-        tracker: Tracker,
-        domain: Dict[Text, Any],
-    ) -> Dict[Text, Any]:
-        respuestas = tracker.get_slot("respuestas") or []
-        respuestas.append({"id_pregunta": 1, "respuesta_valor": slot_value})
-        return {"answer_1": slot_value, "respuestas": respuestas}
-
-    async def validate_answer_2(
-        self,
-        slot_value: Any,
-        dispatcher: CollectingDispatcher,
-        tracker: Tracker,
-        domain: Dict[Text, Any],
-    ) -> Dict[Text, Any]:
-        respuestas = tracker.get_slot("respuestas") or []
-        respuestas.append({"id_pregunta": 2, "respuesta_valor": slot_value})
-        return {"answer_2": slot_value, "respuestas": respuestas}
-
-    async def validate_answer_3(
-        self,
-        slot_value: Any,
-        dispatcher: CollectingDispatcher,
-        tracker: Tracker,
-        domain: Dict[Text, Any],
-    ) -> Dict[Text, Any]:
-        respuestas = tracker.get_slot("respuestas") or []
-        respuestas.append({"id_pregunta": 3, "respuesta_valor": slot_value})
-        return {"answer_3": slot_value, "respuestas": respuestas}
-
-    async def validate_answer_4(
-        self,
-        slot_value: Any,
-        dispatcher: CollectingDispatcher,
-        tracker: Tracker,
-        domain: Dict[Text, Any],
-    ) -> Dict[Text, Any]:
-        respuestas = tracker.get_slot("respuestas") or []
-        respuestas.append({"id_pregunta": 4, "respuesta_valor": slot_value})
-        return {"answer_4": slot_value, "respuestas": respuestas}
-
-    async def validate_answer_5(
-        self,
-        slot_value: Any,
-        dispatcher: CollectingDispatcher,
-        tracker: Tracker,
-        domain: Dict[Text, Any],
-    ) -> Dict[Text, Any]:
-        respuestas = tracker.get_slot("respuestas") or []
-        respuestas.append({"id_pregunta": 5, "respuesta_valor": slot_value})
-        return {"answer_5": slot_value, "respuestas": respuestas}
-
-# Acción para enviar las respuestas y obtener el diagnóstico    
-
-class ActionSubmitDiagnosis(Action):
-    def name(self) -> Text:
-        return "action_submit_diagnosis"
-
-    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        identificacion = tracker.get_slot("identificacion")
-        respuestas = tracker.get_slot("respuestas") or []
-
-        payload = {"identificacion": identificacion, "respuestas": respuestas}
-
-        try:
-            response = requests.post(f"{BASE_URL}/respuesta/add", json=payload)
-            response.raise_for_status()
-            data = response.json()
-
-            if data.get("message") == "Consulta y diagnóstico procesados exitosamente.":
-                diagnostico = data.get("diagnostico", {})
-
-                return [
-                    SlotSet("diagnostico_nombre", diagnostico.get("nombre")),
-                    SlotSet("diagnostico_descripcion", diagnostico.get("descripcion")),
-                    SlotSet("diagnostico_recomendaciones", diagnostico.get("recomendaciones")),
-                    SlotSet("diagnostico_nivel_gravedad", diagnostico.get("nivel_gravedad")),
-                ]
-
-            else:
-                dispatcher.utter_message(response="utter_diagnosis_failed")
+            if not identificacion or not identificacion.isdigit():
+                dispatcher.utter_message(text="⚠️ Por favor, ingresa un número de identificación válido (solo dígitos).")
                 return []
 
-        except requests.RequestException as e:
-            print(f"❌ Error en la solicitud del diagnóstico: {e}")
-            dispatcher.utter_message(response="utter_diagnosis_failed")
-            return []
+            conn = get_connection()
+            cursor = conn.cursor()
 
-# Acción para finalizar la sesión
+            # Buscar el usuario con esa identificación
+            cursor.execute("""
+                SELECT id FROM usuario WHERE identificacion = %s;
+            """, (identificacion,))
+            usuario = cursor.fetchone()
 
-class ActionEndSession(Action):
-    def name(self) -> Text:
-        return "action_end_session"
+            if not usuario:
+                dispatcher.utter_message(text="❌ No encontré ningún usuario con esa identificación.")
+                return []
 
-    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]) -> List[Dict[Text, Any]]:
-        # Reset all slots to end the session
-        return [
-            AllSlotsReset()
-        ]
+            usuario_id = usuario[0]
+
+            # Buscar citas activas de ese usuario
+            cursor.execute("""
+                SELECT fecha_cita, hora_cita 
+                FROM cita 
+                WHERE usuario_paciente_id = %s 
+                AND estado_cita = 'activo'
+                ORDER BY fecha_cita ASC;
+            """, (usuario_id,))
+
+            citas = cursor.fetchall()
+
+            if citas:
+                mensajes = []
+                for cita in citas:
+                    fecha, hora = cita
+                    mensajes.append(f"📅 {fecha} a las {hora}")
+                if len(citas) == 1:
+                    mensaje_final = f"Tienes una cita activa el {citas[0][0]} a las {citas[0][1]} 🩺"
+                else:
+                    mensaje_final = "Estas son tus citas activas:\n" + "\n".join(mensajes)
+                dispatcher.utter_message(text=mensaje_final)
+            else:
+                dispatcher.utter_message(text="No tienes citas activas registradas 🗓️")
+                
+        except Exception as e:
+            dispatcher.utter_message(text=f"⚠️ Error al consultar la base de datos: {e}")
+        finally:
+            if cursor:
+                cursor.close()
+            if conn:
+                conn.close()
+
+        return []
+
+
+
+# Diagnosticos
+# class ActionObtenerDiagnosticoAPI(Action):
+#     def name(self) -> Text:
+#         return "action_obtener_diagnostico_api"
+
+#     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]):
+#         dispatcher.utter_message(text="Buscando tu diagnóstico más reciente... (simulación API)")
+#         dispatcher.utter_message(text="Último diagnóstico: presión arterial estable, continuar con dieta saludable.")
+#         return []
+
+
+# Medicos y notificaciones
+# class ActionObtenerMedicoAPI(Action):
+#     def name(self) -> Text:
+#         return "action_obtener_medico_api"
+
+#     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]):
+#         dispatcher.utter_message(text="Buscando Tu Médico... (simulación API)")
+#         dispatcher.utter_message(text="Tu Médico Asignado Es: Dr. María López")
+#         return []
+
+
+# Sistomas
+# class ActionRecomendarSegunSintomas(Action):
+#     def name(self) -> Text:
+#         return "action_recomendar_según_sintomas"
+
+#     def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: Dict[Text, Any]):
+#         sintoma = tracker.latest_message.get("text")
+#         sintomas_usuario.append(sintoma)
+
+#         # respuestas personalizadas
+#         recomendaciones = {
+#             "pecho": "El dolor en el pecho puede ser signo de angina o infarto. Evita esfuerzos y consulta un médico.",
+#             "mare": "El mareo puede estar asociado a baja presión o ritmo cardíaco irregular.",
+#             "palpit": "Las palpitaciones pueden deberse al estrés o arritmias. Evita cafeína y mantén reposo.",
+#             "presión": "Los cambios de presión afectan directamente al sistema cardiovascular. Controla tu tensión arterial.",
+#             "falta de aire": "La falta de aire puede indicar insuficiencia cardíaca o ansiedad.",
+#             "hinchad": "La hinchazón en pies puede deberse a retención de líquidos o problemas cardíacos."
+#         }
+
+#         texto = sintoma.lower()
+#         recomendacion = "Te recomiendo mantener reposo y observar tus síntomas."
+#         for palabra, respuesta in recomendaciones.items():
+#             if palabra in texto:
+#                 recomendacion = respuesta
+#                 break
+
+#         dispatcher.utter_message(text=f"Gracias por compartirlo. {recomendacion}")
+#         return []

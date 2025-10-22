@@ -1,217 +1,176 @@
 version: "3.1"
 
 intents:
-  - saludar
-  - despedirse
-  - login
-  - responder_si
-  - responder_no
-  - respuesta_invalida
+  - saludo
+  - despedida
+  - que_es_sistema_cardiovascular
+  - partes_del_sistema
+  - enfermedades_comunes
+  - sintomas_problemas
+  - prevencion
+  - alimentacion_saludable
+  - ejercicio_recomendado
+  - factores_riesgo
+  - eres_bot
+  - estado_animo
+  - agradecimiento
+  - ayuda
+  - dolor_pecho
+  - palpitaciones
+  - mareo
+  - falta_aire
+  - fatiga
+  - dolor_brazo_izquierdo
+  - dolor_cuello
+  - dolor_cabeza
+  - pies_hinchados
+  - labios_morados
+  - desmayo
+  - ansiedad_cardiaca
+  - presion_alta
+  - presion_baja
+  - dolor_esfuerzo
+  - hormigueo
+  - nauseas
+  - recomendacion_general
+  - consultar_cita
+  - dar_identificacion
+  - consultar_resultados
+  - consultar_doctor
+  - negacion
+  - consejos
+  - describir_dolor
+  - preguntar_fecha_cita
+  - preguntar_medico_asignado
+  - agregar_otro_sintoma
 
 actions:
-  - action_process_login
-  - action_submit_diagnosis
-  - action_end_session
-  - validate_diagnosis_form
+  - action_consultar_cita
+  - action_consultar_doctor
+  - action_consultar_resultados
 
 entities:
-  - username
-  - password
+  - identificacion
 
 slots:
-  username:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: from_entity
-      entity: username
-  password:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: from_entity
-      entity: password
   identificacion:
     type: text
     influence_conversation: false
     mappings:
-    - type: custom
-      intent: login
-  nombre:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
-  apellido:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
-  rol:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
-  respuestas:
-    type: list
-    influence_conversation: false
-    mappings:
-    - type: custom
-  question_count:
-    type: float
-    influence_conversation: false
-    mappings:
-    - type: custom
-      intent: login
-  diagnostico_nombre:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-  diagnostico_descripcion:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-  diagnostico_recomendaciones:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-  diagnostico_nivel_gravedad:
-    type: text
-    influence_conversation: false
-    mappings:
-    - type: custom
-  requested_slot:
-    type: text
-    influence_conversation: false
-    mappings: []
-  answer_1:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_1
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_1
-  answer_2:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_2
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_2
-  answer_3:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_3
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_3
-  answer_4:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_4
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_4
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_4
-  answer_5:
-    type: bool
-    influence_conversation: false
-    mappings:
-      - type: from_intent
-        intent: responder_si
-        value: true
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_5
-      - type: from_intent
-        intent: responder_no
-        value: false
-        conditions:
-          - active_loop: diagnosis_form
-            requested_slot: answer_5
-responses:
-  utter_saludar:
-  - text: "Hola! Por favor, inicia sesión con tu usuario y contraseña."
-  utter_login_success:
-  - text: "¡Bienvenido(a), {rol} {nombre} {apellido}! Vamos a realizar un diagnóstico. Responde las siguientes preguntas con 'sí' o 'no'."
-  utter_despedirse:
-  - text: "¡Hasta luego! Que tengas un buen día."
-  utter_ask_login:
-  - text: "Por favor, proporciona tu usuario y contraseña en el formato: usuario: <tu_usuario>, contraseña: <tu_contraseña>."
-  utter_login_failed:
-  - text: "Usuario o contraseña incorrectos. Por favor, intenta de nuevo."
-  utter_ask_answer_1:
-  - text: "¿Siente dolor en el pecho, presión o ardor?"
-  utter_ask_answer_2:
-  - text: "¿Experimenta falta de aire o dificultad para respirar?"
-  utter_ask_answer_3:
-  - text: "¿Tiene hinchazón en los pies, tobillos o piernas?"
-  utter_ask_answer_4:
-  - text: "¿Ha notado palpitaciones o latidos irregulares?"
-  utter_ask_answer_5:
-  - text: "¿Ha sentido mareos o desmayos con frecuencia?"
-  utter_diagnosis_result:
-  - text: "Diagnóstico: {diagnostico_nombre}\nDescripción: {diagnostico_descripcion}\nRecomendaciones: {diagnostico_recomendaciones}\nNivel de gravedad: {diagnostico_nivel_gravedad}"
-  utter_diagnosis_failed:
-  - text: "No se pudo obtener un diagnóstico. Por favor, intenta de nuevo más tarde."
-  utter_invalid_response:
-  - text: "Respuesta inválida. Por favor, responde con 'sí' o 'no'."
+      - type: from_entity
+        entity: identificacion
 
-forms:
-  diagnosis_form:
-    required_slots:
-      - answer_1
-      - answer_2
-      - answer_3
-      - answer_4
-      - answer_5
+responses:
+  utter_saludo:
+    - text: "¡Hola! Soy tu asistente virtual especializado en salud cardiovascular ❤️. ¿Tienes algún síntoma o malestar que quieras contarme hoy?"
+
+  utter_despedida:
+    - text: "¡Cuídate mucho ❤️! Recuerda escuchar a tu cuerpo y mantener hábitos saludables."
+
+  utter_dolor_pecho:
+    - text: "El dolor en el pecho puede ser algo serio 😟. Te recomiendo descansar y acudir a un médico si el dolor es fuerte o constante."
+
+  utter_palpitaciones:
+    - text: "Las palpitaciones pueden deberse al estrés o al cansancio 😥. Respira profundo, descansa y evita el café o el alcohol."
+
+  utter_mareo:
+    - text: "El mareo puede ser por presión baja o falta de oxígeno 😶‍🌫️. Si persiste, siéntate y respira lento; si no mejora, busca atención médica."
+
+  utter_falta_aire:
+    - text: "Si te falta el aire 😮‍💨, evita esfuerzos físicos y si empeora o es repentino, acude a urgencias."
+
+  utter_fatiga:
+    - text: "La fatiga constante puede ser una señal de que tu corazón necesita descanso 💤. Duerme bien, aliméntate y consulta a tu médico si sigue igual."
+
+  utter_dolor_brazo_izquierdo:
+    - text: "El dolor en el brazo izquierdo puede estar relacionado con el corazón ❤️. Si es fuerte o viene con presión en el pecho, busca ayuda médica."
+
+  utter_dolor_cuello:
+    - text: "El dolor o tensión en el cuello puede deberse al estrés o a una mala postura 😔. Relaja tus músculos y descansa."
+
+  utter_dolor_cabeza:
+    - text: "Toma agua 💧, evita pantallas y descansa. Si el dolor es muy fuerte o con mareo, consulta a un médico."
+
+  utter_pies_hinchados:
+    - text: "Los pies hinchados pueden ser por retención de líquidos o mala circulación 🦶. Descansa con los pies en alto y evita la sal."
+
+  utter_labios_morados:
+    - text: "Los labios morados pueden indicar baja oxigenación 😨. Respira profundo y si no mejora, acude de inmediato a un centro médico."
+
+  utter_desmayo:
+    - text: "Si te has desmayado o casi, siéntate o recuéstate 😴. Puede ser por presión baja o falta de oxígeno. Si se repite, acude al médico."
+
+  utter_ansiedad_cardiaca:
+    - text: "La ansiedad puede acelerar el corazón 💓. Haz respiraciones lentas, evita cafeína y busca espacios tranquilos."
+
+  utter_presion_alta:
+    - text: "Controla el consumo de sal y evita el estrés 🧘. Si tu presión está muy alta, acude al médico."
+
+  utter_presion_baja:
+    - text: "Come algo salado y bebe agua 💧. Si te mareas o sientes débil, recuéstate con las piernas elevadas."
+
+  utter_dolor_esfuerzo:
+    - text: "Si el dolor aparece al hacer esfuerzo 💪, puede ser una señal de advertencia. Suspende la actividad y revisa tu presión arterial."
+
+  utter_hormigueo:
+    - text: "El hormigueo puede ser por mala circulación o estrés 😬. Mueve el cuerpo suavemente y descansa un rato."
+
+  utter_nauseas:
+    - text: "Las náuseas pueden estar ligadas a presión baja o ansiedad 🤢. Descansa, hidrátate y evita comidas pesadas."
+
+  utter_recomendacion_general:
+    - text: "💖 Consejos para cuidar tu corazón:\n- Mantén una dieta balanceada 🍎\n- Haz ejercicio regular 🚶‍♂️\n- Evita el tabaco 🚭 y el estrés 😌"
+
+  utter_agradecimiento:
+    - text: "¡De nada! 😊 Me alegra poder ayudarte. ¿Hay algo más que quieras saber?"
+
+  utter_eres_bot:
+    - text: "Sí, soy un asistente virtual 🤖 especializado en salud cardiovascular. Estoy aquí para ayudarte."
+
+  utter_consejos:
+    - text: "Aquí tienes algunos consejos para cuidar tu corazón ❤️:\n1️⃣ Mantén una alimentación equilibrada.\n2️⃣ Realiza actividad física regularmente.\n3️⃣ Evita el estrés y descansa bien.\n4️⃣ Controla tu presión arterial y tus niveles de colesterol."
+
+  utter_que_es_sistema_cardiovascular:
+    - text: "El sistema cardiovascular está formado por el corazón y los vasos sanguíneos. Su función es transportar sangre, oxígeno y nutrientes a todo el cuerpo."
+
+  utter_partes_del_sistema:
+    - text: "Está compuesto por el corazón, las arterias, las venas y los capilares."
+
+  utter_enfermedades_comunes:
+    - text: "Algunas enfermedades comunes son la hipertensión, el infarto de miocardio, la insuficiencia cardíaca y la arteriosclerosis."
+
+  utter_sintomas_problemas:
+    - text: "Los síntomas más frecuentes incluyen dolor en el pecho, dificultad para respirar, fatiga, palpitaciones y mareos."
+
+  utter_prevencion:
+    - text: "Para prevenir enfermedades cardiovasculares, mantén una dieta equilibrada, haz ejercicio, evita fumar y controla tu presión arterial."
+
+  utter_alimentacion_saludable:
+    - text: "Consume frutas, verduras, granos integrales, pescado y evita las grasas saturadas y el exceso de sal."
+
+  utter_ejercicio_recomendado:
+    - text: "Se recomienda realizar al menos 30 minutos de actividad física moderada al día, como caminar, nadar o montar bicicleta."
+
+  utter_factores_riesgo:
+    - text: "Los principales factores de riesgo son el tabaquismo, la obesidad, la diabetes, el estrés, la presión alta y el sedentarismo."
+
+  utter_recomendacion_medica:
+    - text: "Te recomiendo que tomes un descanso y, si el dolor continúa, acudas a un centro médico. ¿Quieres que te dé algunos consejos de prevención?"
+
+  utter_preguntar_otro_sintoma:
+    - text: "¿Tienes otro síntoma o deseas guardar los que ya mencionaste?"
+
+  utter_ayuda:
+    - text: "Puedo ayudarte a consultar tus citas, resultados médicos o darte recomendaciones sobre salud básica."
+
+  utter_ofrecer_ayuda:
+    - text: "¿Tienes otro síntoma o algo más en lo que pueda ayudarte? 💬"
+    - text: "¿Hay algo más que te esté molestando? 🤔"
+    - text: "¿Puedo ayudarte con otro malestar? 💬"
+    - text: "¿Quieres contarme si tienes otro síntoma? 😊"
+
+  utter_pedir_identificacion:
+    - text: "Por favor, indícame tu número de identificación para consultar tus citas."
 
 session_config:
   session_expiration_time: 60

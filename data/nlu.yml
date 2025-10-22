@@ -1,81 +1,306 @@
 version: "3.1"
+
 nlu:
-- intent: saludar
-  examples: |
-    - hola
-    - buenos dias
-    - buenas tardes
-    - buenas noches
-    - que tal
-    - que hay
-    - que pasa
-    - que hubo
-    - que onda
-    - hola che
-    - buenos dias che
-    - buenas tardes che
-    - buenas noches che
-    - que hubo che
-    - que tal che
-    - que hay che
-    - que pasa che
-    - que onda che
+  - intent: saludo
+    examples: |
+      - Hola
+      - Buenas
+      - buenos días
+      - qué tal
+      - hola asistente
+      - hola, cómo estás
+      - buenas tardes
+      - buenas noches
 
-- intent: despedirse
-  examples: |
-    - chau
-    - adios
-    - hasta luego
-    - hasta pronto
-    - hasta la vista
-    - nos vemos
-    - nos estamos viendo
-    - hablamos luego
-    - hablamos pronto
-    - hablamos mas tarde
-    - me voy
-    - me tengo que ir
-    - tengo que irme
-    - me tengo que ir ya
-    - tengo que irme ya
-    - me voy ya
-    - me voy ahora
-    - tengo que irme ahora
-    - me tengo que ir ahora
-    - nos estamos viendo luego
-    - nos estamos viendo pronto
+  - intent: despedida
+    examples: |
+      - chau
+      - adios
+      - hasta luego
+      - hasta pronto
+      - hasta la vista
+      - nos vemos
+      - nos estamos viendo
+      - hablamos luego
+      - chao
+      - cuidate
+      - me despido
+      - me voy
 
-- intent: login
-  examples: |
-    - iniciar sesión con usuario [juanperez](username) y contraseña [12345](password)
-    - login con usuario [maria123](username) y contraseña [password](password)
-    - usuario: [carlos.rod](username) contraseña: [clave456](password)
-    - username: [usuario_ejemplo](username), password: [pass123](password)
-    - usuario: [a.b](username) y clave [1](password)
-    - mi usuario es [doctorX](username) y mi contraseña es [secreta](password)
-    - [admin_1](username) / [clave_maestra](password)
-    - iniciar sesión con usuario: [user_1](username) y contraseña: [pass_a](password)
+  - intent: que_es_sistema_cardiovascular
+    examples: |
+      - ¿Qué es el sistema cardiovascular?
+      - ¿Me puedes explicar qué hace el sistema cardiovascular?
+      - ¿Cuál es la función del sistema cardiovascular?
 
-- intent: responder_si
-  examples: |
-    - sí
-    - si
-    - claro
-    - afirmativo
-    - sí, claro
-    - por supuesto
-    - sí, sí
-- intent: responder_no
-  examples: |
-    - no
-    - nope
-    - para nada
-    - negativo
-    - no, no
-    - de ninguna manera
+  - intent: partes_del_sistema
+    examples: |
+      - ¿Cuáles son las partes del sistema cardiovascular?
+      - ¿Qué órganos lo componen?
+      - ¿Qué incluye el sistema cardiovascular?
 
-- intent: respuesta_invalida
-  examples: |
-    -
-    - (empty)
-    - idk
+  - intent: enfermedades_comunes
+    examples: |
+      - ¿Cuáles son las enfermedades más comunes del sistema cardiovascular?
+      - ¿Qué enfermedades puede tener el corazón?
+      - Dime enfermedades del sistema cardiovascular
+
+  - intent: sintomas_problemas
+    examples: |
+      - ¿Cuáles son los síntomas de problemas cardíacos?
+      - ¿Cómo sé si tengo un problema en el corazón?
+      - ¿Qué señales indican una enfermedad cardiovascular?
+
+  - intent: prevencion
+    examples: |
+      - ¿Cómo puedo cuidar mi sistema cardiovascular?
+      - ¿Qué puedo hacer para prevenir enfermedades cardíacas?
+      - ¿Cómo mantengo mi corazón sano?
+      - si dame un concejo de prevencion
+      - dame un consejo de prevencion
+
+  - intent: alimentacion_saludable
+    examples: |
+      - ¿Qué alimentos son buenos para el corazón?
+      - ¿Qué debo comer para tener buena salud cardiovascular?
+      - ¿Qué dieta recomiendas para el sistema cardiovascular?
+
+  - intent: ejercicio_recomendado
+    examples: |
+      - ¿Qué ejercicios ayudan al corazón?
+      - ¿Cuánto ejercicio debo hacer?
+      - ¿Qué tipo de actividad física mejora la salud cardiovascular?
+
+  - intent: factores_riesgo
+    examples: |
+      - ¿Qué factores aumentan el riesgo de enfermedad cardiovascular?
+      - ¿Qué cosas son peligrosas para el corazón?
+      - ¿Por qué hay personas con más riesgo de infarto?
+
+  - intent: eres_bot
+    examples: |
+      - ¿eres un bot?
+      - ¿eres un robot?
+      - ¿eres una inteligencia artificial?
+      - ¿eres una IA?
+      - ¿eres un asistente virtual?
+
+  - intent: estado_animo
+    examples: |
+      - me siento mal
+      - no me siento bien
+      - me siento cansado
+      - estoy decaido
+      - me siento sin energia
+      - sin energia
+      - me siento sin fuerza
+
+  - intent: agradecimiento
+    examples: |
+      - gracias
+      - muchas gracias
+      - te agradezco
+      - muy amable
+
+  - intent: negacion
+    examples: |
+      - no
+      - no, gracias
+      - eso es todo
+      - no quiero
+
+  - intent: dolor_cabeza
+    examples: |
+      - tengo dolor de cabeza
+      - me duele la cabeza
+      - siento presión en la cabeza
+
+  - intent: dolor_pecho
+    examples: |
+      - Me duele el pecho
+      - Tengo dolor en el pecho
+      - Siento presión en el pecho
+      - Tengo una molestia en el pecho
+
+  - intent: palpitaciones
+    examples: |
+      - Siento palpitaciones
+      - Tengo el corazón acelerado
+      - Me late muy rápido el corazón
+      - Siento el corazón fuerte
+
+  - intent: mareo
+    examples: |
+      - Estoy mareado
+      - Me siento mareado
+      - Tengo mareo
+      - Me da vértigo
+      - siento que todo me da vueltas
+
+  - intent: falta_aire
+    examples: |
+      - Me falta el aire
+      - Me cuesta respirar
+      - Tengo dificultad para respirar
+      - Me ahogo al caminar
+
+  - intent: fatiga
+    examples: |
+      - Me siento cansado
+      - Estoy fatigado
+      - Me siento sin energía
+      - Me agoto fácilmente
+
+  - intent: dolor_brazo_izquierdo
+    examples: |
+      - Me duele el brazo izquierdo
+      - Tengo molestia en el brazo izquierdo
+      - Siento hormigueo en el brazo izquierdo
+
+  - intent: dolor_cuello
+    examples: |
+      - Me duele el cuello
+      - Tengo presión en el cuello
+      - Siento rigidez en el cuello
+
+  - intent: pies_hinchados
+    examples: |
+      - Tengo los pies hinchados
+      - Me despierto con los pies hinchados
+      - Se me hinchan los pies
+
+  - intent: labios_morados
+    examples: |
+      - Tengo los labios morados
+      - Mis labios están morados
+      - Se me ponen los labios azules
+
+  - intent: desmayo
+    examples: |
+      - Me desmaye
+      - senti que me desmayaba
+      - Me sentí a punto de desmayarme
+      - Casi me desmayo
+
+  - intent: ansiedad_cardiaca
+    examples: |
+      - Me siento ansioso y el corazón me late rápido
+      - Me pongo nervioso y el corazón se acelera
+      - Siento ansiedad y palpitaciones
+
+  - intent: presion_alta
+    examples: |
+      - Tengo la presión alta
+      - Me subió la presión
+      - Tengo hipertensión
+
+  - intent: presion_baja
+    examples: |
+      - Tengo la presión baja
+      - Me siento débil por la presión
+      - Tengo hipotensión
+
+  - intent: dolor_esfuerzo
+    examples: |
+      - Me duele el pecho al hacer esfuerzo
+      - Siento dolor al subir escaleras
+      - Me da dolor cuando camino rápido
+
+  - intent: hormigueo
+    examples: |
+      - Siento hormigueo
+      - Tengo hormigueo en el cuerpo
+      - Me hormiguea el brazo o la mano
+
+  - intent: nauseas
+    examples: |
+      - Tengo náuseas
+      - Siento ganas de vomitar
+      - Me siento con el estómago revuelto
+
+  - intent: recomendacion_general
+    examples: |
+      - Qué puedo hacer para cuidar mi corazón
+      - Dame algunos consejos
+      - Recomendaciones para estar sano
+      - Cómo cuido mi corazón
+
+  - intent: describir_dolor
+    examples: |
+      - dolor fuerte
+      - dolor leve
+      - dolor acomodado
+      - dolor constante
+      - dolor intenso
+      - dolor constante
+
+  - intent: ayuda
+    examples: |
+      - qué puedes hacer
+      - cómo me puedes ayudar
+      - en qué me ayudas
+      - necesito ayuda
+
+  - intent: consultar_cita
+    examples: |
+      - consultar cita
+      - consultar cita medica
+      - tengo alguna cita medica
+      - cuando es mi cita
+      - tengo cita programada
+      - dime mi proxima cita
+      - quiero saber mi proxima cita
+      - quiero saber mi cita
+      - quiero saber mi cita medica
+      - cuando es mi cita medica
+      - tengo cita?
+      - tengo alguna cita medica?
+      - quiero consultar mi cita
+      - tengo una cita pendiente?
+      - dime si tengo cita
+      - mi número de identificación es [1034567890](identificacion)
+      - [9876543210](identificacion)
+      - mi cédula es [1234567890](identificacion)
+      - consultar cita con cédula [1034567890](cedula)
+
+  - intent: preguntar_fecha_cita
+    examples: |
+      - para cuándo tengo la cita
+      - cuándo es mi cita
+      - qué día tengo la cita
+      - cuándo tengo la cita médica
+
+  - intent: preguntar_medico_asignado
+    examples: |
+      - quién es mi médico asignado
+      - cuál es mi médico
+      - quién me atenderá
+      - quién es el doctor de mi cita
+
+  - intent: consultar_doctor
+    examples: |
+      - quién es mi doctor
+      - qué doctor me atiende
+      - dime el nombre del médico
+
+  - intent: consultar_resultados
+    examples: |
+      - ya están mis resultados
+      - puedo ver mis resultados médicos
+      - quiero saber mis exámenes
+
+  - intent: agregar_otro_sintoma
+    examples: |
+      - tengo otro síntoma
+      - también me duele el brazo
+      - y además tengo mareo
+      - otro síntoma
+      - quiero agregar otro
+      - también siento otra cosa
+
+  - intent: dar_identificacion
+    examples: |
+      - mi identificacion es [1234567890](identificacion)
+      - [1234567890](identificacion)
+      - mi cedula es [1234567890](identificacion)
+      - consultar cita con cédula [1234567890](identificacion)

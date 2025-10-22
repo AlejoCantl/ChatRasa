@@ -1,17 +1,19 @@
 recipe: default.v1
+
 language: es
+
 pipeline:
-- name: WhitespaceTokenizer
-- name: RegexFeaturizer
-- name: LexicalSyntacticFeaturizer
-- name: CountVectorsFeaturizer
-- name: DIETClassifier
-- name: EntitySynonymMapper
-- name: ResponseSelector
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+  - name: LexicalSyntacticFeaturizer
+  - name: CountVectorsFeaturizer
+  - name: DIETClassifier
+  - name: EntitySynonymMapper
+  - name: ResponseSelector
 
 policies:
-- name: RulePolicy
-- name: MemoizationPolicy
-- name: UnexpecTEDIntentPolicy
-- name: TEDPolicy
+  - name: RulePolicy
+  - name: MemoizationPolicy
+  - name: TEDPolicy
+
 assistant_id: 20251008-191204-angry-cathode
